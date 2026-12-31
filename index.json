@@ -1,0 +1,90 @@
+[
+  {
+    "date": "2026-12-31",
+    "category": "tech",
+    "slug": "local-first",
+    "title": "走进没有信号的山里，手机如何保存你的笔记？",
+    "summary": "在山里记下一段话，回到城里再打开电脑。从一次离线编辑，看懂本地优先的设计。",
+    "source": "Ink & Switch",
+    "url": "https://www.inkandswitch.com/essay/local-first/",
+    "minutes": 2,
+    "sample": true
+  },
+  {
+    "date": "2026-12-31",
+    "category": "github-weekly",
+    "slug": "duckdb-csv",
+    "title": "用 DuckDB 查 CSV，为什么不用建表？",
+    "summary": "拿到一份陌生的表格，先用一条查询看清数据的形状。",
+    "source": "DuckDB",
+    "url": "https://duckdb.org/docs/stable/data/csv/overview",
+    "minutes": 1,
+    "sample": true
+  },
+  {
+    "date": "2026-12-31",
+    "category": "news",
+    "slug": "landsat",
+    "title": "从太空看一条河，为什么要拍几十年？",
+    "summary": "把同一片土地在不同时刻的影像摞在一起，河道就有了时间轴。",
+    "source": "NASA · Landsat",
+    "url": "https://science.nasa.gov/mission/landsat/",
+    "minutes": 1,
+    "sample": true
+  },
+  {
+    "date": "2026-12-31",
+    "category": "business",
+    "slug": "interviews",
+    "title": "做新功能前，先问用户上一次是怎么做的",
+    "summary": "一段关于真实经历的对话，比一张愿望清单更容易暴露问题。",
+    "source": "Y Combinator",
+    "url": "https://www.ycombinator.com/library/Iq-how-to-talk-to-users",
+    "minutes": 1,
+    "sample": true
+  },
+  {
+    "date": "2026-12-31",
+    "category": "government",
+    "slug": "open-data",
+    "title": "读懂一份开放数据，先翻到更新记录",
+    "summary": "从数据目录回到发布机构，检查统计口径和覆盖区间。",
+    "source": "Data.gov",
+    "url": "https://data.gov/",
+    "minutes": 1,
+    "sample": true
+  },
+  {
+    "date": "2026-12-31",
+    "category": "books",
+    "slug": "shape-up",
+    "title": "读《Shape Up》：给项目设一个时间上限",
+    "summary": "从一个小例子看，时间预算怎样改变团队对范围的取舍。",
+    "source": "Basecamp",
+    "url": "https://basecamp.com/shapeup/0.3-chapter-01",
+    "minutes": 1,
+    "sample": true
+  },
+  {
+    "date": "2026-12-30",
+    "category": "tech",
+    "slug": "traces",
+    "title": "一次慢请求，在服务之间等了多久？",
+    "summary": "把多段调用放在一条时间线上，才能找到等待发生在哪里。",
+    "source": "OpenTelemetry",
+    "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+    "minutes": 1,
+    "sample": true
+  },
+  {
+    "date": "2026-12-29",
+    "category": "github-weekly",
+    "slug": "sqlite",
+    "title": "小工具什么时候适合用 SQLite？",
+    "summary": "明确文件放在哪里，再考虑同步和多人写入。",
+    "source": "SQLite",
+    "url": "https://www.sqlite.org/whentouse.html",
+    "minutes": 1,
+    "sample": true
+  }
+]
