@@ -1,3 +1,12 @@
+---
+title: 走进没有信号的山里，手机如何保存你的笔记？
+summary: 在山里记下一段话，回到城里再打开电脑。从一次离线编辑，看懂本地优先的设计。
+source: Ink & Switch
+url: https://www.inkandswitch.com/essay/local-first/
+minutes: 2
+sample: true
+---
+
 山里没有信号。你打开昨天写的路线，把“下午三点到营地”改成“四点”，又添了一句“水源在桥北”。点下保存，应用弹出一个转个不停的小圈。现在可以放心锁屏吗？
 
 ## 保存和同步是两件事

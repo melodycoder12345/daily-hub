@@ -1,3 +1,12 @@
+---
+title: 做新功能前，先问用户上一次是怎么做的
+summary: 一段关于真实经历的对话，比一张愿望清单更容易暴露问题。
+source: Y Combinator
+url: https://www.ycombinator.com/library/Iq-how-to-talk-to-users
+minutes: 1
+sample: true
+---
+
 假设你想做一款报销工具。问“如果能自动识别发票，你会用吗”，很容易得到一个礼貌的肯定。
 
 ## 把时间拉回上一次

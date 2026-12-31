@@ -1,3 +1,12 @@
+---
+title: 用 DuckDB 查 CSV，为什么不用建表？
+summary: 拿到一份陌生的表格，先用一条查询看清数据的形状。
+source: DuckDB
+url: https://duckdb.org/docs/stable/data/csv/overview
+minutes: 1
+sample: true
+---
+
 收到几十个按月导出的 CSV 文件，第一件事往往是想看看里面有什么。为了这件事搭一个数据库服务，准备工作可能比分析本身还长。
 
 ## 从十行开始

@@ -92,7 +92,35 @@ function markdown(s) {
     if (list) out += '</' + list + '>';
     list = '';
   }
-  for (let line of s.split(/\r?\n/)) {
+  const lines = s.split(/\r?\n/);
+  const cells = (row) =>
+    row
+      .trim()
+      .slice(1, -1)
+      .split('|')
+      .map((cell) => cell.trim());
+  const tableRow = (line) => /^\s*\|.+\|\s*$/.test(line);
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i];
+    if (
+      tableRow(line) &&
+      tableRow(lines[i + 1]) &&
+      cells(lines[i + 1]).every((c) => /^:?-{3,}:?$/.test(c))
+    ) {
+      flush();
+      const row = (text, tag) =>
+        '<tr>' +
+        cells(text)
+          .map((c) => '<' + tag + '>' + inline(c) + '</' + tag + '>')
+          .join('') +
+        '</tr>';
+      out +=
+        '<div class="table-scroll" tabindex="0"><table><thead>' + row(line, 'th') + '</thead><tbody>';
+      i++;
+      while (tableRow(lines[i + 1])) out += row(lines[++i], 'td');
+      out += '</tbody></table></div>';
+      continue;
+    }
     line = line.trim();
     const item = line.match(/^([-*]|\d+\.)\s+(.+)/);
     if (item) {
@@ -134,7 +162,8 @@ let posts = [],
   days = [],
   searchPending = 0,
   searchFailed = 0,
-  searchTimeout;
+  searchTimeout,
+  searchIndex;
 function parseIndex(items) {
   if (!Array.isArray(items) || !items.length) throw Error('empty');
   const seen = new Set();
@@ -223,28 +252,20 @@ function searchText() {
   clearTimeout(searchTimeout);
   searchPending = searchFailed = 0;
   if (!state.q.trim() || state.tab !== 'search' || state.id) return;
-  let queue = posts.filter((p) => !p.body && !p.search.includes(state.q.toLowerCase().trim()));
-  searchPending = queue.length;
-  function refresh() {
-    if (round === searchRound && state.tab === 'search' && !state.id && $('#feed'))
-      $('#feed').innerHTML = feed();
-  }
-  async function worker() {
-    while (round === searchRound && queue.length && state.tab === 'search' && !state.id) {
-      let p = queue.shift();
-      try {
-        await bodyFor(p);
-      } catch {
-        if (round === searchRound) searchFailed++;
-      }
-      if (round === searchRound) {
-        searchPending--;
-        if (searchPending % 8 === 0) refresh();
-      }
+  if (searchIndex) return;
+  searchPending = posts.length;
+  searchTimeout = setTimeout(async () => {
+    try {
+      const index = JSON.parse(await get('search.json'));
+      if (round !== searchRound) return;
+      if (posts.some((p) => typeof index[p.id] !== 'string')) throw Error('Incomplete index');
+      searchIndex = index;
+    } catch {
+      if (round !== searchRound) return;
+      searchFailed = posts.length;
     }
-  }
-  searchTimeout = setTimeout(() => {
-    for (let i = 0; i < 4; i++) worker();
+    searchPending = 0;
+    if (state.tab === 'search' && !state.id && $('#feed')) $('#feed').innerHTML = feed();
   }, 280);
 }
 function stamp(date) {
@@ -302,7 +323,9 @@ function filtered() {
   const { q, tab, cat: c, day } = state;
   if (tab === 'search') {
     const v = q.toLowerCase().trim();
-    return posts.filter((p) => p.search.includes(v) || p.body?.toLowerCase().includes(v));
+    return posts.filter(
+      (p) => p.search.includes(v) || (searchIndex?.[p.id] ?? p.body?.toLowerCase())?.includes(v),
+    );
   }
   if (tab === 'saved') return prefs.book.map((i) => byId.get(i)).filter(Boolean);
   if (tab === 'today' && c) return posts.filter((p) => p.c === c);
@@ -312,9 +335,9 @@ function feed() {
   const list = filtered(),
     search = state.tab === 'search';
   let notice = searchPending
-    ? '正在检索正文，剩余 ' + searchPending + ' 篇'
+    ? '正在加载全文索引…'
     : searchFailed
-      ? searchFailed + ' 篇未能加载，结果可能不全'
+      ? '全文索引暂时不可用，搜索结果可能不全'
       : '';
   if (!list.length && searchPending) return '<p class="muted" role="status">' + notice + '</p>';
   if (!list.length)
@@ -672,7 +695,7 @@ function entry(p, lead = false) {
     '</strong><i></i>' +
     ((state.tab === 'today' && !state.cat) || state.tab === 'day' ? '' : stamp(day) + '<i></i>') +
     (lead ? source : p.minutes + ' 分钟读完') +
-    (p.sample && (!lead || state.cat) ? '<i></i>样刊' : '') +
+    (p.sample ? '<i></i>样刊' : '') +
     (read ? '<i></i>已读' : '') +
     '</div>';
   let heading =
