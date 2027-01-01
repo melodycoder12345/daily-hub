@@ -35,7 +35,7 @@ Pages 的发布源为 GitHub Actions。推送 main 后检查 Publish Daily Hub �
 
 ## 公开榜单快照
 
-GitHub Actions 中的 Collect public trending snapshots 自动读取公开的 GitHub Trending 页面，也可以在 main 手动运行。北京时间每天 07:17 计划更新 `data/trending/daily.json`（综合、Python），周六 07:43 计划更新 `data/trending/weekly.json`（综合、Python、JavaScript、Go）。任务启动时间可能有延迟。更新采集脚本或工作流时会测试两份榜单。快照会提交到仓库，阅读站点只打包文章和阅读器。
+GitHub Actions 中的 Collect public trending snapshots 自动读取公开的 GitHub Trending 页面，也可以在 main 手动运行。北京时间每天 00:17 计划更新 `data/trending/daily.json`（综合、Python），周六 00:43 计划更新 `data/trending/weekly.json`（综合、Python、JavaScript、Go）。GitHub 的定时任务可能延迟启动，提前到凌晨采集是为了给早间发稿预留时间。更新采集脚本时会测试两份榜单。快照会提交到仓库，阅读站点只打包文章和阅读器。
 
 - 使用 GitHub 应用从 main 读取快照，核对 period 和 captured。日榜取当天，周榜取当天的周榜快照。过期时不要冒充本期数据。
 - sources 记录来源和行数，unavailable 列出读取失败的榜单。unique_count 是跨榜去重后的项目总数。projects 只保留按增量排序的候选集和各榜前列，非全站排名。
