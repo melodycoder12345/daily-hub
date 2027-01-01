@@ -4,12 +4,11 @@ on:
     branches: [main]
     paths:
       - scripts/trending.py
-      - .github/workflows/trending.yml
   workflow_dispatch:
   schedule:
-    # Shanghai 07:17 daily and 07:43 on Saturdays.
-    - cron: '17 23 * * *'
-    - cron: '43 23 * * 5'
+    # Shanghai 00:17 daily and 00:43 on Saturdays.
+    - cron: '17 16 * * *'
+    - cron: '43 16 * * 5'
 
 permissions:
   contents: write
@@ -32,8 +31,8 @@ jobs:
           TIMER: ${{ github.event.schedule }}
         run: |
           case "$TIMER" in
-            '17 23 * * *') python3 scripts/trending.py daily ;;
-            '43 23 * * 5') python3 scripts/trending.py weekly ;;
+            '17 16 * * *') python3 scripts/trending.py daily ;;
+            '43 16 * * 5') python3 scripts/trending.py weekly ;;
             '') python3 scripts/trending.py daily weekly ;;
             *) exit 1 ;;
           esac
